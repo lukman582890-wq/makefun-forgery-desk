@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FORGERY DESK — Spot the Difference</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<main id="desk">
+  <header id="topbar">
+    <div class="brand">
+      <div class="seal">FD</div>
+      <div>
+        <h1>FORGERY DESK</h1>
+        <p>Museum authentication unit · one painting is lying</p>
+      </div>
+    </div>
+    <div id="hud" aria-live="polite">
+      <div class="stat"><span>Case</span><strong id="hud-case">—</strong></div>
+      <div class="stat evidence"><span>Evidence</span><strong id="hud-evidence">0 / 0</strong><em id="hud-remain">pick a case file</em></div>
+      <div class="stat"><span>Clock</span><strong id="hud-clock">--:--</strong></div>
+      <div class="stat"><span>Score</span><strong id="hud-score">0</strong></div>
+      <div class="stat"><span>Best</span><strong id="hud-best">0</strong></div>
+    </div>
+  </header>
+
+  <section id="controls">
+    <div id="cases" role="group" aria-label="Case files"></div>
+    <div id="ranks" role="group" aria-label="Inspector rank">
+      <button data-rank="0" class="rank">Apprentice · 5</button>
+      <button data-rank="1" class="rank active">Inspector · 7</button>
+      <button data-rank="2" class="rank">Master · 9</button>
+    </div>
+    <div id="tools">
+      <button id="btn-hint">🔍 Hint <span id="hint-count">3</span></button>
+      <button id="btn-pause">Pause</button>
+      <button id="btn-mute">Sound on</button>
+      <button id="btn-restart">Reopen case</button>
+    </div>
+  </section>
+
+  <section id="panels">
+    <figure class="frame">
+      <figcaption><span class="tag original">ORIGINAL</span> accession copy, verified</figcaption>
+      <div class="canvas-wrap"><canvas id="panel-a" width="560" height="440"></canvas></div>
+    </figure>
+    <div id="versus" aria-hidden="true">vs</div>
+    <figure class="frame">
+      <figcaption><span class="tag suspect">SUSPECT</span> seized this morning</figcaption>
+      <div class="canvas-wrap"><canvas id="panel-b" width="560" height="440"></canvas></div>
+    </figure>
+    <canvas id="lens" width="190" height="190" aria-hidden="true"></canvas>
+  </section>
+
+  <div id="message" aria-live="polite">Open a case file. Click every detail the forger changed — in either painting.</div>
+  <div id="evidence-strip" aria-label="Evidence log"></div>
+
+  <footer>
+    <span><kbd>←↑↓→</kbd> move twin reticles</span>
+    <span><kbd>Enter</kbd> stamp evidence</span>
+    <span><kbd>H</kbd> hint</span>
+    <span><kbd>P</kbd> pause</span>
+    <span><kbd>M</kbd> mute</span>
+    <span>Hover for the magnifier · wrong stamps cost 8 seconds</span>
+  </footer>
+
+  <div id="overlay" hidden>
+    <div class="card">
+      <div class="stamp" id="overlay-stamp">AUTHENTICATED</div>
+      <h2 id="overlay-title">Case closed</h2>
+      <p id="overlay-body"></p>
+      <div id="overlay-stars"></div>
+      <div class="card-buttons">
+        <button id="btn-next">Next case →</button>
+        <button id="btn-again">Replay case</button>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="src/scenes.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>
